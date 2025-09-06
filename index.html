@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OutDo 3D - Strategy Battle Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            z-index: 100;
+            font-size: 14px;
+        }
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            color: white;
+            z-index: 100;
+            font-size: 12px;
+            text-align: right;
+        }
+        #powerups {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            z-index: 100;
+        }
+        .powerup {
+            background: rgba(0, 100, 200, 0.8);
+            padding: 5px 10px;
+            margin: 2px 0;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div>Bricks: <span id="brickCount">0</span></div>
+            <div>Speed: <span id="speedMultiplier">1.0</span>x</div>
+            <div>Tower Level: <span id="towerLevel">1</span></div>
+            <div>Territory Radius: <span id="territoryRadius">5</span></div>
+            <div>Next Upgrade: <span id="nextUpgrade">10</span> bricks</div>
+            <div id="loadingIndicator" style="display: none;">
+                Loading: <span id="loadingProgress">0/0</span>
+                <div style="width: 100px; height: 10px; background: #333; margin-top: 2px;">
+                    <div id="loadingBar" style="width: 0%; height: 100%; background: #0066cc;"></div>
+                </div>
+            </div>
+            <div>Time: <span id="timeLeft">300</span>s</div>
+        </div>
+        <div id="powerups"></div>
+        <div id="controls">
+            WASD: Move (relative to camera)<br>
+            Mouse: Look around (click to lock)<br>
+            Scroll: Zoom in/out<br>
+            Auto-load: Stand near tower<br>
+            Click to enable mouse look!
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/Brick.js"></script>
+    <script src="js/Powerup.js"></script>
+    <script src="js/Archer.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Enemy.js"></script>
+    <script src="js/Tower.js"></script>
+    <script src="js/Game.js"></script>
+    <script>
+        const game = new OutDo3D();
+    </script>
+</body>
+</html>
